@@ -8,6 +8,74 @@ BLUE="\e[34m"
 CYAN="\e[36m"
 BOLD="\e[1m"
 RESET="\e[0m"
+print_logo() {
+
+    if [ -f /etc/os-release ]; then
+        . /etc/os-release
+        DISTRO=$ID
+    else
+        DISTRO="unknown"
+    fi
+
+    echo -e "${BLUE}${BOLD}"
+
+    case "$DISTRO" in
+opensuse*|suse)
+    echo -e "\e[32m${BOLD}"
+    cat << EOF
+           _______
+          /       \\
+         /  ▄▄▄▄▄   \\
+        |  ▄███████▄  |
+        |  ███▀▀▀▀███  |
+         \\  ▀███▄▄▄██▀  /
+          \\      ▀▀▀     /
+           \\_____________/
+
+           openSUSE Leap $VERSION_ID
+EOF
+;;
+        ubuntu)
+            cat << "EOF"
+        _ _ _
+     --- (_)__  __ __
+     --  / / _ \/ // /
+     -  / /  __/ ,< /
+        /_/\___/_/|_|
+            Ubuntu
+EOF
+        ;;
+
+        fedora)
+            cat << "EOF"
+        _______
+       / ____  \
+      | |    | |  Fedora
+      | |____| |
+       \________/
+EOF
+        ;;
+
+        arch)
+            cat << "EOF"
+           /\
+          /  \
+         / /\ \
+        / ____ \
+       /_/    \_\
+            Arch Linux
+EOF
+        ;;
+
+        *)
+            cat << "EOF"
+        Linux
+EOF
+        ;;
+    esac
+
+    echo -e "${RESET}"
+}
 
 systeminfo() {
     echo -e "${BOLD}${BLUE}System Information${RESET}"
@@ -47,7 +115,12 @@ systeminfo() {
     echo -e "${CYAN}Display Resolution:${RESET} $RES"
 
     # Desktop Environment
+    if [[ "$XDG_CURRENT_DESKTOP" == *"KDE"* ]]; then
+    PLASMA_VERSION=$(plasmashell --version 2>/dev/null | awk '{print $2}')
+    echo -e "${CYAN}Desktop Environment:${RESET} KDE Plasma ${PLASMA_VERSION:-Unknown}"
+else
     echo -e "${CYAN}Desktop Environment:${RESET} ${XDG_CURRENT_DESKTOP:-N/A}"
+fi
 
     # Display Server
     if [ -n "$WAYLAND_DISPLAY" ]; then
@@ -94,4 +167,6 @@ systeminfo() {
 }
 
 # Run the function
+print_logo
 systeminfo
+
