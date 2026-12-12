@@ -28,6 +28,8 @@ License: GPL-3.0-or-later.
 
 ![screenshot](https://github.com/kvitskjegg/systeminfo/blob/main/Skjermbilete_20261212_174031.png)
 
+[Homepage](https://linuxdesktoptools.rf.gd/systeminfo/)
+
 Downloads:
 
 [Systeminfo-2.0.0~beta.1-1.1.i586.rpm](https://download.opensuse.org/repositories/home:/bjarte_k/openSUSE_Tumbleweed/i586/Systeminfo-2.0.0~beta.1-1.1.i586.rpm)
