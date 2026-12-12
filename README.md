@@ -7,5 +7,6 @@ It is made for openSUSE but will probably work with most linux distributions.
 
 Downloads:
 
-Systeminfo-2.0.0~beta.1-1.1.i586.rpm
-Systeminfo-2.0.0~beta.1-1.1.x86_64.rpm
+[Systeminfo-2.0.0~beta.1-1.1.i586.rpm](https://download.opensuse.org/repositories/home:/bjarte_k/openSUSE_Tumbleweed/i586/Systeminfo-2.0.0~beta.1-1.1.i586.rpm)
+[Systeminfo-2.0.0~beta.1-1.1.x86_64.rpm](https://download.opensuse.org/repositories/home:/bjarte_k/openSUSE_Tumbleweed/x86_64/Systeminfo-2.0.0~beta.1-1.1.x86_64.rpm)
+[Tarball](https://github.com/kvitskjegg/systeminfo/edit/main/README.md)
