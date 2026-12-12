@@ -1,0 +1,10 @@
+[package]
+name = "systeminfo-slint"
+version = "2.0.0-beta.1"
+edition = "2021"
+build = "build.rs"
+[dependencies]
+slint = "=1.19.1"
+arboard = { version = "3", default-features = false, features = ["wayland-data-control"] }
+[build-dependencies]
+slint-build = "=1.19.1"

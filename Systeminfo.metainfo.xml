@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>no.bjarte.Systeminfo</id>
+
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Systeminfo</name>
+  <summary>View Linux system and hardware information</summary>
+
+  <description>
+    <p>
+      Systeminfo is a lightweight desktop utility for viewing Linux system and hardware information.
+    </p>
+    <p>View CPU temperature, memory, storage, battery, graphics devices and optional NVIDIA telemetry. Choose a color theme and copy or save a system report.</p>
+  </description>
+
+  <launchable type="desktop-id">Systeminfo.desktop</launchable>
+
+  <categories>
+    <category>System</category>
+  </categories>
+
+  <provides>
+    <binary>Systeminfo</binary>
+  </provides>
+
+  <developer id="no.bjarte">
+    <name>Bjarte</name>
+  </developer>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="2.0.0-beta.1" date="2026-12-12" type="development"/>
+    <release version="1.0.0" date="2026-09-01"/>
+  </releases>
+</component>
+

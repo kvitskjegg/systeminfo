@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Systeminfo
+GenericName=System Information
+Comment=View system and hardware information
+Exec=/usr/bin/Systeminfo
+Icon=Systeminfo
+Terminal=false
+Categories=System;Utility;
+Keywords=system;hardware;information;
+StartupNotify=true
