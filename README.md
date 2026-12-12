@@ -1,9 +1,31 @@
-Systeminfo is a lightweight graphical tool for viewing Linux system and
-hardware information, including CPU temperature, memory, storage, battery,
-graphics devices, and optional NVIDIA telemetry. It supports color themes,
-automatic refresh and system report export. Built with Rust and Slint.
+## Systeminfo 2.0.0 Beta 1
 
-It is made for openSUSE but will probably work with most linux distributions.
+**System information at a glance.**
+
+Systeminfo has been redesigned from the ground up using Rust and Slint, replacing the original Qarma-based interface.
+
+### Features
+
+- Modern, minimalist dashboard
+- Four customizable color themes
+- CPU temperature monitoring
+- Memory, storage and battery indicators
+- Optional NVIDIA GPU monitoring
+- OpenGL and Vulkan information
+- Automatic refresh
+- Persistent settings
+- System information export
+
+### Downloads
+
+- **Linux x86_64:** Extract the archive and run `./Systeminfo`. No installation required. Built on openSUSE Tumbleweed.
+- **Source code:** Build Systeminfo using Rust and Cargo.
+- **openSUSE:** RPM packages are available through the Open Build Service.
+
+License: GPL-3.0-or-later.
+
+*Simple interface. Powerful functionality.*
+
 ![screenshot](https://github.com/kvitskjegg/systeminfo/blob/main/Skjermbilete_20261212_174031.png)
 
 Downloads:
