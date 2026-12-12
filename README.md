@@ -4,6 +4,7 @@ graphics devices, and optional NVIDIA telemetry. It supports color themes,
 automatic refresh and system report export. Built with Rust and Slint.
 
 It is made for openSUSE but will probably work with most linux distributions.
+![screenshot](https://github.com/kvitskjegg/systeminfo/blob/main/Skjermbilete_20261212_174031.png)
 
 Downloads:
 
