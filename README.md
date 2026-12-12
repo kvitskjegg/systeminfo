@@ -34,4 +34,4 @@ Downloads:
 
 [Systeminfo-2.0.0~beta.1-1.1.x86_64.rpm](https://download.opensuse.org/repositories/home:/bjarte_k/openSUSE_Tumbleweed/x86_64/Systeminfo-2.0.0~beta.1-1.1.x86_64.rpm)
 
-[Tarball](https://github.com/kvitskjegg/systeminfo/edit/main/README.md)
+[Tarball](https://github.com/kvitskjegg/systeminfo/blob/main/Systeminfo-2.0.0-beta.1-linux-x86_64.tar.gz)
