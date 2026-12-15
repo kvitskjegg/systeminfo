@@ -52,8 +52,14 @@ chmod +x Systeminfo
 ```
 
 Built on openSUSE Tumbleweed.
-Compatibility with other Linux distributions may vary.
-Required system libraries and utilities must be installed.
+Cross-distribution compatibility
+
+Systeminfo is designed to run on multiple Linux distributions, independently of the desktop environment.
+
+Successfully tested on:
+- openSUSE Tumbleweed – KDE Plasma / Wayland
+- Ubuntu 26.04.1 LTS – GNOME / Wayland (QEMU/KVM)
+A generic Linux x86_64 tar.gz package is available. Simply extract the archive and run ./Systeminfo. No installation required.
 
 ## Screenshot
 
