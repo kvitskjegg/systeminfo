@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Mon Dec 21 12:00:00 UTC 2026 - bjarte.kaldestad@gmail.com
+
+- Update to 2.0.0-beta.2.
+- Share native and Flatpak sources and use the Slint clipboard.
+- Select RPM, dpkg or pacman by distribution.
+- Improve IPv4 and distribution icon lookup.
+
+-------------------------------------------------------------------
 Sat Dec 12 15:00:00 UTC 2026 - bjarte.kaldestad@gmail.com
 
 - Update to 2.0.0-beta.1.

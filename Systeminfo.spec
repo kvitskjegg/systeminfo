@@ -1,6 +1,6 @@
-%define source_version 2.0.0-beta.1
+%define source_version 2.0.0-beta.2
 Name:           Systeminfo
-Version:        2.0.0~beta.1
+Version:        2.0.0~beta.2
 Release:        0
 Summary:        Graphical system and hardware information tool
 License:        GPL-3.0-or-later
@@ -10,24 +10,34 @@ Source1:        vendor.tar.gz
 BuildRequires:  cargo
 BuildRequires:  rust
 BuildRequires:  gcc-c++
-BuildRequires:  pkg-config
 BuildRequires:  pkgconfig(fontconfig)
 BuildRequires:  pkgconfig(xkbcommon)
-BuildRequires:  appstream-glib
 BuildRequires:  desktop-file-utils
 BuildRequires:  hicolor-icon-theme
 Requires:       bash
 Requires:       coreutils
 Requires:       gawk
 Requires:       grep
-Requires:       procps
 Requires:       util-linux
 Requires:       pciutils
-Requires:       iproute2
 Requires:       rpm
-Requires:       sensors
 Recommends:     upower
+%if 0%{?fedora}
+BuildRequires:  pkgconf-pkg-config
+BuildRequires:  libappstream-glib
+Requires:       procps-ng
+Requires:       iproute
+Requires:       lm_sensors
+Recommends:     glx-utils
+Requires:       hostname
+%else
+BuildRequires:  pkg-config
+BuildRequires:  appstream-glib
+Requires:       procps
+Requires:       iproute2
+Requires:       sensors
 Recommends:     Mesa-demo-x
+%endif
 Recommends:     vulkan-tools
 
 %description

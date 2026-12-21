@@ -1,8 +1,7 @@
 /target/
 /vendor/
-/.cargo/
-/.osc/
-*.bak
-*.rpm
+/.cargo/config.toml
+/.flatpak-build/
+*.deb
+*.flatpak
 *.tar.gz
-*.tar.xz

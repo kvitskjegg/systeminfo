@@ -1,0 +1,147 @@
+import { Button, ScrollView, CheckBox, ComboBox } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+export struct Detail { label: string, value: string }
+component Metric inherits Rectangle {
+    in property <string> heading;
+    in property <string> value;
+    in property <float> fraction: -1;
+    in property <color> metric-color: Theme.foreground;
+    in property <color> bar-color: Theme.accent;
+    in property <string> note;
+    horizontal-stretch: 1;
+    min-width: 0px;
+    background: Theme.surface; border-color: Theme.border; border-width: 1px; border-radius: 10px;
+    height: 126px;
+    VerticalLayout { padding: 16px; spacing: 8px;
+        Text { text: root.heading; color: Theme.muted; font-size: 13px; }
+        Text { text: root.value; color: root.metric-color; font-size: 23px; overflow: elide; }
+        if root.fraction >= 0: Rectangle { height: 6px; background: Theme.border; border-radius: 3px;
+            Rectangle { x: 0; width: parent.width * min(1, max(0, root.fraction)); height: parent.height; background: root.bar-color; border-radius: 3px; }
+        }
+        Text { text: root.note; color: Theme.muted; font-size: 12px; }
+    }
+}
+component Section inherits Rectangle {
+    in property <string> heading;
+    in property <[Detail]> rows;
+    background: Theme.surface; border-color: Theme.border; border-width: 1px; border-radius: 10px;
+    VerticalLayout { padding: 16px; spacing: 6px; alignment: start;
+        Text { text: root.heading; color: Theme.accent; font-size: 17px; font-weight: 600; }
+        for item in root.rows: HorizontalLayout { spacing: 12px; vertical-stretch: 0;
+            Text { text: item.label; color: Theme.muted; width: 118px; font-size: 13px; }
+            Text { text: item.value; color: Theme.foreground; wrap: word-wrap; horizontal-stretch: 1; font-size: 13px; }
+        }
+    }
+}
+export component MainWindow inherits Window {
+    title: "Systeminfo"; icon: @image-url("systeminfo.svg"); preferred-width: 980px; preferred-height: 780px; min-width: 680px; min-height: 500px;
+    background: Theme.background;
+    in property <image> distro_logo: @image-url("systeminfo.svg");
+    in property <string> os: "Loading…";
+    in property <string> subtitle;
+    in property <string> temperature: "—";
+    in property <float> temperature_c: -1;
+    in-out property <bool> auto_refresh: true;
+    in-out property <int> theme_index <=> Theme.index;
+    in-out property <bool> gpu_monitor: false;
+    in property <bool> nv_available: false;
+    in property <float> nv_temp: -1;
+    in property <string> nv_vram: "N/A";
+    in property <float> nv_fraction: -1;
+    in property <[Detail]> nv_rows;
+    property <color> nv_color: nv_temp < 0 ? Theme.muted : nv_temp < 60 ? Theme.success : nv_temp < 80 ? #d6b65c : nv_temp < 90 ? #e69a50 : #e36b6b;
+    property <color> temperature_color: temperature_c < 0 ? Theme.muted : temperature_c < 60 ? Theme.success : temperature_c < 80 ? #d6b65c : temperature_c < 90 ? #e69a50 : #e36b6b;
+    in property <string> memory: "—";
+    in property <string> disk: "—";
+    in property <string> battery: "—";
+    in property <float> memory_fraction: -1;
+    in property <float> disk_fraction: -1;
+    in property <float> battery_fraction: -1;
+    in property <[Detail]> system_rows;
+    in property <[Detail]> graphics_rows;
+    in property <[Detail]> gpu1_rows;
+    in property <[Detail]> gpu2_rows;
+    in property <bool> has_gpu2;
+    in property <[Detail]> other_rows;
+    in property <bool> busy: true;
+    in property <string> status: "Collecting system information…";
+    clipboard-buffer := TextInput {
+        visible: false;
+        width: 0px;
+        height: 0px;
+        read-only: true;
+        single-line: false;
+    }
+    public function copy-to-clipboard(value: string) {
+        clipboard-buffer.text = value;
+        clipboard-buffer.select-all();
+        clipboard-buffer.copy();
+    }
+    callback refresh(); callback copy_report(); callback save_report();
+    VerticalLayout { padding: 20px; spacing: 14px;
+        HorizontalLayout { spacing: 12px;
+            VerticalLayout { horizontal-stretch: 1; spacing: 3px;
+                Text { text: "Systeminfo"; color: Theme.foreground; font-size: 27px; font-weight: 700; }
+                Text { text: "System information at a glance"; color: Theme.muted; font-size: 13px; }
+            }
+            Rectangle { horizontal-stretch: 1; }
+            ComboBox { width: 125px; height: 34px; model: ["Green", "Purple", "Light", "Black"]; current-index <=> Theme.index; }
+            CheckBox { text: "Auto refresh"; checked <=> root.auto_refresh; }
+            Button { height: 34px; text: "Refresh"; enabled: !root.busy; clicked => { root.refresh(); } }
+        }
+        ScrollView { vertical-stretch: 1;
+            VerticalLayout { spacing: 12px;
+                Rectangle { background: Theme.surface; border-radius: 10px;
+                    HorizontalLayout { padding: 18px; spacing: 14px;
+                        Image { source: root.distro_logo; width: 52px; height: 52px; image-fit: contain; }
+                        VerticalLayout { spacing: 6px;
+                        Text { text: root.os; color: Theme.accent; font-size: 25px; font-weight: 600; wrap: word-wrap; }
+                        Text { text: root.subtitle; color: Theme.muted; wrap: word-wrap; }
+                        }
+                    }
+                }
+                GridLayout { spacing: 12px;
+                    Row { Metric { heading: "CPU temperature"; value: root.temperature; fraction: root.temperature_c < 0 ? -1 : root.temperature_c / 100; metric-color: root.temperature_color; bar-color: root.temperature_color; note: root.temperature_c < 0 ? "Unavailable" : root.temperature_c < 60 ? "Normal" : root.temperature_c < 80 ? "Warm" : root.temperature_c < 90 ? "Hot" : "Very hot"; }
+                    Metric { heading: "Memory"; value: root.memory; fraction: root.memory_fraction; note: root.memory_fraction < 0 ? "Unavailable" : "\{round(root.memory_fraction * 100)}% used"; } }
+                    Row { Metric { heading: "Storage /"; value: root.disk; fraction: root.disk_fraction; note: root.disk_fraction < 0 ? "Unavailable" : "\{round(root.disk_fraction * 100)}% used"; }
+                    Metric { heading: "Battery"; value: root.battery; fraction: root.battery_fraction; note: root.battery_fraction < 0 ? "Unavailable" : "\{round(root.battery_fraction * 100)}% remaining"; } }
+                }
+                HorizontalLayout { spacing: 12px;
+                    Section { heading: "System"; rows: root.system_rows; horizontal-stretch: 1; }
+                    Section { heading: "Resources & network"; rows: root.other_rows; horizontal-stretch: 1; }
+                }
+                HorizontalLayout { spacing: 12px;
+                    Section { heading: "Graphics device 1"; rows: root.gpu1_rows; horizontal-stretch: 1; }
+                    if root.has_gpu2: Section { heading: "Graphics device 2"; rows: root.gpu2_rows; horizontal-stretch: 1; }
+                }
+                Rectangle { background: Theme.surface; border-radius: 10px; border-width: 1px; border-color: Theme.border;
+                    VerticalLayout { padding: 16px; spacing: 10px; alignment: start;
+                        HorizontalLayout { spacing: 8px;
+                            Text { text: "NVIDIA telemetry"; color: Theme.accent; font-size: 17px; font-weight: 600; horizontal-stretch: 1; }
+                            CheckBox { text: "Enable GPU monitoring"; checked <=> root.gpu_monitor; toggled => { root.refresh(); } }
+                        }
+                        if !root.gpu_monitor: Text { text: "Disabled to avoid waking the dedicated GPU."; color: Theme.muted; font-size: 13px; wrap: word-wrap; }
+                        if root.gpu_monitor && !root.nv_available: Text { text: "No NVIDIA telemetry available. Try Refresh."; color: Theme.muted; font-size: 13px; }
+                        if root.gpu_monitor && root.nv_available: VerticalLayout { spacing: 10px;
+                            HorizontalLayout { spacing: 12px;
+                                Metric { heading: "GPU temperature"; value: root.nv_temp < 0 ? "N/A" : "\{round(root.nv_temp)} °C"; fraction: root.nv_temp < 0 ? -1 : root.nv_temp / 100; metric-color: root.nv_color; bar-color: root.nv_color; }
+                                Metric { heading: "Video memory"; value: root.nv_vram; fraction: root.nv_fraction; note: root.nv_fraction < 0 ? "Unavailable" : "\{round(root.nv_fraction * 100)}% used"; }
+                            }
+                            for item in root.nv_rows: HorizontalLayout { spacing: 12px; vertical-stretch: 0;
+                                Text { text: item.label; width: 140px; color: Theme.muted; font-size: 13px; }
+                                Text { text: item.value; color: Theme.foreground; font-size: 13px; wrap: word-wrap; horizontal-stretch: 1; }
+                            }
+                        }
+                    }
+                }
+                Section { heading: "Graphics API"; rows: root.graphics_rows; }
+            }
+        }
+        HorizontalLayout { spacing: 8px;
+            Text { text: root.status; color: Theme.muted; horizontal-stretch: 1; overflow: elide; vertical-alignment: center; }
+            Text { text: "2.0.0-beta.2"; color: Theme.muted; font-size: 11px; vertical-alignment: center; }
+            Button { text: "Copy information"; enabled: !root.busy; clicked => { root.copy_report(); } }
+            Button { text: "Save report"; enabled: !root.busy; clicked => { root.save_report(); } }
+        }
+    }
+}
